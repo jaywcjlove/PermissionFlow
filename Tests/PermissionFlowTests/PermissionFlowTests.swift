@@ -21,6 +21,105 @@ func paneURLsUseSecuritySettingsDeepLink() {
 }
 
 @Test
+func fullDiskAccessAnchorNeedsDirectNavigationStartingWithMacOS273() {
+    let macOS272 = OperatingSystemVersion(majorVersion: 27, minorVersion: 2, patchVersion: 0)
+    let macOS273 = OperatingSystemVersion(majorVersion: 27, minorVersion: 3, patchVersion: 0)
+    let macOS28 = OperatingSystemVersion(majorVersion: 28, minorVersion: 0, patchVersion: 0)
+    let fullDiskAccessURL = PermissionFlowPane.fullDiskAccess.settingsURL
+    let accessibilityURL = PermissionFlowPane.accessibility.settingsURL
+
+    #expect(FullDiskAccessSettingsOpener.requiresDirectNavigation(operatingSystemVersion: macOS272) == false)
+    #expect(FullDiskAccessSettingsOpener.requiresDirectNavigation(operatingSystemVersion: macOS273))
+    #expect(FullDiskAccessSettingsOpener.requiresDirectNavigation(operatingSystemVersion: macOS28))
+    #expect(FullDiskAccessSettingsOpener.needsFallback(url: fullDiskAccessURL, operatingSystemVersion: macOS272) == false)
+    #expect(FullDiskAccessSettingsOpener.needsFallback(url: fullDiskAccessURL, operatingSystemVersion: macOS273))
+    #expect(FullDiskAccessSettingsOpener.needsFallback(url: accessibilityURL, operatingSystemVersion: macOS273) == false)
+}
+
+@Test
+func fullDiskAccessNavigatorIdentifierFollowsSystemLocalization() {
+    let table = [
+        "en": ["ALL_FILES": "Full Disk Access"],
+        "zh_CN": ["ALL_FILES": "完全磁盘访问权限"],
+        "zh_HK": ["ALL_FILES": "完全取用磁碟 HK"],
+        "zh_TW": ["ALL_FILES": "完全取用磁碟"],
+        "ja": ["ALL_FILES": "フルディスクアクセス"],
+    ]
+
+    #expect(
+        FullDiskAccessSettingsOpener.localizedTitle(in: table, preferredLanguages: ["en"])
+            == "Full Disk Access"
+    )
+    #expect(
+        FullDiskAccessSettingsOpener.localizedTitle(in: table, preferredLanguages: ["zh-Hans"])
+            == "完全磁盘访问权限"
+    )
+    #expect(
+        FullDiskAccessSettingsOpener.localizedTitle(in: table, preferredLanguages: ["zh-Hant-TW"])
+            == "完全取用磁碟"
+    )
+    #expect(
+        FullDiskAccessSettingsOpener.localizedTitle(in: table, preferredLanguages: ["zh-Hant-HK"])
+            == "完全取用磁碟 HK"
+    )
+    #expect(
+        FullDiskAccessSettingsOpener.localizedTitle(in: table, preferredLanguages: ["ja-JP"])
+            == "フルディスクアクセス"
+    )
+    #expect(
+        FullDiskAccessSettingsOpener.localizedTitle(in: table, preferredLanguages: ["fr"])
+            == "Full Disk Access"
+    )
+
+    #expect(
+        FullDiskAccessSettingsOpener.matchesNavigatorIdentifier(
+            "Full Disk Access_Navigator",
+            localizedTitle: "Full Disk Access"
+        )
+    )
+    #expect(
+        FullDiskAccessSettingsOpener.matchesNavigatorIdentifier(
+            "Full Disk Access_Navigator, 7",
+            localizedTitle: "Full Disk Access"
+        )
+    )
+    #expect(
+        FullDiskAccessSettingsOpener.matchesNavigatorIdentifier(
+            "Files & Folders_Navigator",
+            localizedTitle: "Full Disk Access"
+        ) == false
+    )
+}
+
+@Test
+func fullDiskAccessSelectionScriptCompiles() {
+    let source = FullDiskAccessSettingsOpener.selectionScript(titles: [
+        "Full Disk Access",
+        "完全磁盘访问权限",
+        "Quote \"and\\slash",
+    ])
+    #expect(source.contains("\"Full Disk Access_Navigator\""))
+    #expect(source.contains("\"完全磁盘访问权限_Navigator\""))
+    #expect(source.contains("\"Quote \\\"and\\\\slash_Navigator\""))
+    #expect(source.contains("scroll area 1 of group 1 of group 3 of splitter group 1 of group 1"))
+    #expect(FullDiskAccessSettingsOpener.appleScriptString("a\nb") == "\"a\\nb\"")
+
+    var errorInfo: NSDictionary?
+    let script = NSAppleScript(source: source)
+    #expect(script?.compileAndReturnError(&errorInfo) == true)
+    #expect(errorInfo == nil)
+
+    let targeted = FullDiskAccessSettingsOpener.selectionScript(
+        titles: ["Full Disk Access"],
+        settingsProcessIdentifier: 123
+    )
+    #expect(targeted.contains("unix id is 123"))
+    var targetedError: NSDictionary?
+    #expect(NSAppleScript(source: targeted)?.compileAndReturnError(&targetedError) == true)
+    #expect(targetedError == nil)
+}
+
+@Test
 func accessibilityPaneTitleFollowsSystemSettingsRename() {
     let macOS26 = OperatingSystemVersion(majorVersion: 26, minorVersion: 0, patchVersion: 0)
     let macOS27 = OperatingSystemVersion(majorVersion: 27, minorVersion: 0, patchVersion: 0)

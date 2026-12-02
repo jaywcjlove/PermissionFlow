@@ -302,7 +302,13 @@ provider.requestAuthorization { state in
 ```xml
 <key>com.apple.security.automation.apple-events</key>
 <true/>
+<key>com.apple.security.temporary-exception.apple-events</key>
+<array>
+    <string>com.apple.systemevents</string>
+</array>
 ```
+
+临时例外才允许沙盒 App 在 macOS 27.3 及以后让“系统事件”打开完全磁盘访问。上面的用途字符串仍然需要。
 
 ## 快速开始
 
@@ -1087,7 +1093,7 @@ SystemSettings.open(.privacy(anchor: .security))
 - `.lockdownMode`：跳转到 `隐私与安全性 > 锁定模式`
 - `.privacyAccessibility`：跳转到 `隐私与安全性 > 辅助功能`
 - `.privacyAdvertising`：跳转到 `隐私与安全性 > 广告`
-- `.privacyAllFiles`：跳转到 `隐私与安全性 > 完全磁盘访问`
+- `.privacyAllFiles`：跳转到 `隐私与安全性 > 完全磁盘访问`。macOS 27.3 起 `Privacy_AllFiles` 只会停在隐私与安全性，SystemSettingsKit 会通过“系统事件”选中完全磁盘访问。沙盒应用需要 `com.apple.security.automation.apple-events`，以及针对 `com.apple.systemevents` 的 Apple Events 临时例外。
 - `.privacyAnalytics`：跳转到 `隐私与安全性 > 分析与改进`
 - `.privacyAppBundles`：跳转到 `隐私与安全性 > App 管理`
 - `.privacyAudioCapture`：跳转到 `隐私与安全性 > 音频捕获`
