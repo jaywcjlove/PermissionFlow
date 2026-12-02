@@ -27,9 +27,6 @@ public enum PermissionFlowPane: String, CaseIterable, Codable, Sendable {
     /// Developer Tools permissions list.
     case developerTools
     /// Full Disk Access permissions list.
-    ///
-    /// On macOS 27.3 and later, `Privacy_AllFiles` opens Privacy & Security
-    /// without entering this page. SystemSettingsKit selects the row afterwards.
     case fullDiskAccess
     /// Input Monitoring permissions list.
     case inputMonitoring

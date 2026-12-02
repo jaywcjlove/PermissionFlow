@@ -10,20 +10,13 @@ final class SettingsNavigator {
     /// Opens System Settings with a generic deeplink URL.
     @discardableResult
     func openSettings(at url: URL) -> Bool {
-        FullDiskAccessSettingsOpener.cancel()
-
-        // A second launch with no URL restores the previous page and can undo
-        // the Full Disk Access row selection that follows this open.
-        if FullDiskAccessSettingsOpener.needsFallback(url: url) == false {
-            NSWorkspace.shared.openApplication(
-                at: applicationURL,
-                configuration: NSWorkspace.OpenConfiguration()
-            ) { @Sendable _, _ in }  // Called off the main thread: not main-actor.
-        }
+        NSWorkspace.shared.openApplication(
+            at: applicationURL,
+            configuration: NSWorkspace.OpenConfiguration()
+        ) { @Sendable _, _ in }  // Called off the main thread: not main-actor.
 
         let didOpen = NSWorkspace.shared.open(url)
         activateSettings()
-        FullDiskAccessSettingsOpener.scheduleIfNeeded(for: url)
         return didOpen
     }
 

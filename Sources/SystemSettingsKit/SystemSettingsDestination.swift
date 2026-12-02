@@ -172,9 +172,6 @@ public enum PrivacySecurityAnchor: String, CaseIterable, Sendable {
     /// Opens Advertising privacy settings.
     case privacyAdvertising = "Privacy_Advertising"
     /// Opens Full Disk Access permissions.
-    ///
-    /// On macOS 27.3 and later this anchor only opens Privacy & Security.
-    /// `SystemSettings.open` then selects the Full Disk Access row.
     case privacyAllFiles = "Privacy_AllFiles"
     /// Opens Analytics privacy settings.
     case privacyAnalytics = "Privacy_Analytics"

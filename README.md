@@ -302,13 +302,7 @@ For sandboxed macOS apps, turn on `Apple Events`, or add:
 ```xml
 <key>com.apple.security.automation.apple-events</key>
 <true/>
-<key>com.apple.security.temporary-exception.apple-events</key>
-<array>
-    <string>com.apple.systemevents</string>
-</array>
 ```
-
-The temporary exception is what lets a sandboxed app ask System Events to open Full Disk Access on macOS 27.3 and later. The usage string above is still required.
 
 ## Quick Start
 
@@ -1099,7 +1093,7 @@ Available typed privacy anchors and their destinations:
 - `.lockdownMode`: `Privacy & Security > Lockdown Mode`
 - `.privacyAccessibility`: `Privacy & Security > Accessibility`
 - `.privacyAdvertising`: `Privacy & Security > Advertising`
-- `.privacyAllFiles`: `Privacy & Security > Full Disk Access`. On macOS 27.3 and later the `Privacy_AllFiles` anchor stops at Privacy & Security, and SystemSettingsKit asks System Events to select the Full Disk Access row. Sandboxed apps need `com.apple.security.automation.apple-events` and a temporary Apple Events exception for `com.apple.systemevents`.
+- `.privacyAllFiles`: `Privacy & Security > Full Disk Access`
 - `.privacyAnalytics`: `Privacy & Security > Analytics & Improvements`
 - `.privacyAppBundles`: `Privacy & Security > App Management`
 - `.privacyAudioCapture`: `Privacy & Security > Audio Capture`
