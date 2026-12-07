@@ -8,8 +8,10 @@ public enum PermissionFlowPane: String, CaseIterable, Codable, Sendable {
     case appManagement
     /// Accessibility permissions list.
     ///
-    /// The `Privacy_Accessibility` deeplink opens Device Control and Data
-    /// Access on macOS 27.0–27.2 and System & App Protection Override on 27.3.
+    /// System Settings labels this page "Accessibility" before macOS 27,
+    /// "Device Control and Data Access" on macOS 27.0 through 27.2, and
+    /// "System & App Protection Override" on macOS 27.3 and later.
+    /// The deeplink remains `Privacy_Accessibility`.
     case accessibility
     /// Bluetooth permissions list.
     case bluetooth
@@ -129,7 +131,8 @@ public enum PermissionFlowPane: String, CaseIterable, Codable, Sendable {
     /// Whether System Settings labels the Accessibility privacy page
     /// "Device Control and Data Access".
     ///
-    /// This rename landed in macOS 27. The settings URL and
+    /// That label is used on macOS 27.0 through 27.2. macOS 27.3 and later
+    /// use "System & App Protection Override". The settings URL and
     /// `Privacy_Accessibility` anchor did not change.
     static func usesDeviceControlAndDataAccessTitle(
         operatingSystemVersion: OperatingSystemVersion = ProcessInfo.processInfo.operatingSystemVersion
@@ -154,9 +157,7 @@ public enum PermissionFlowPane: String, CaseIterable, Codable, Sendable {
             let nameKey = PermissionFlowResources.accessibilityName(
                 operatingSystemVersion: operatingSystemVersion
             )
-            let defaultValue = nameKey == PermissionFlowResources.deviceControlAndDataAccessNameKey
-                ? "Device Control and Data Access"
-                : "Accessibility"
+            let defaultValue = Self.accessibilityTitleDefault(for: nameKey)
             return PermissionFlowLocalizer.string(
                 nameKey,
                 defaultValue: defaultValue,
@@ -222,6 +223,17 @@ public enum PermissionFlowPane: String, CaseIterable, Codable, Sendable {
                 defaultValue: "Screen Recording",
                 localeIdentifier: localeIdentifier
             )
+        }
+    }
+
+    private static func accessibilityTitleDefault(for nameKey: String) -> String {
+        switch nameKey {
+        case PermissionFlowResources.systemAndAppProtectionOverrideNameKey:
+            "System & App Protection Override"
+        case PermissionFlowResources.deviceControlAndDataAccessNameKey:
+            "Device Control and Data Access"
+        default:
+            "Accessibility"
         }
     }
 }

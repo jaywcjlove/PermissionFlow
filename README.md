@@ -946,14 +946,15 @@ If you look up strings yourself, `accessibilityName()` returns the matching loca
 
 ```swift
 let key = PermissionFlowResources.accessibilityName()
-// macOS 27+: "permission_flow.pane.device_control_and_data_access"
-// earlier:   "permission_flow.pane.accessibility"
+// macOS 27.3+:     "permission_flow.pane.system_and_app_protection_override"
+// macOS 27.0–27.2: "permission_flow.pane.device_control_and_data_access"
+// earlier:         "permission_flow.pane.accessibility"
 
 let name = PermissionFlowResources.localizedString(
     for: key,
     localeIdentifier: "zh-Hans"
 )
-// "设备控制和数据访问" or "辅助功能"
+// "系统与App保护覆盖", "设备控制和数据访问", or "辅助功能"
 
 Text(PermissionFlowResources.localizedStringResource(for: key))
 ```
@@ -966,6 +967,7 @@ public enum PermissionFlowResources {
 
     public static let accessibilityNameKey: String
     public static let deviceControlAndDataAccessNameKey: String
+    public static let systemAndAppProtectionOverrideNameKey: String
     public static func accessibilityName(
         operatingSystemVersion: OperatingSystemVersion = ProcessInfo.processInfo.operatingSystemVersion
     ) -> String

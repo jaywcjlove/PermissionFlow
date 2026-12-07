@@ -165,8 +165,9 @@ public enum PrivacySecurityAnchor: String, CaseIterable, Sendable {
     case lockdownMode = "LockdownMode"
     /// Opens Accessibility privacy permissions.
     ///
-    /// The System Settings list label is "Accessibility" before macOS 27
-    /// and "Device Control and Data Access" on macOS 27 and later.
+    /// The System Settings list label is "Accessibility" before macOS 27,
+    /// "Device Control and Data Access" on macOS 27.0 through 27.2, and
+    /// "System & App Protection Override" on macOS 27.3 and later.
     /// The `Privacy_Accessibility` anchor is unchanged.
     case privacyAccessibility = "Privacy_Accessibility"
     /// Opens Advertising privacy settings.

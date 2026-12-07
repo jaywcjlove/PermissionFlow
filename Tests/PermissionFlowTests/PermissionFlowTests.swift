@@ -25,6 +25,9 @@ func paneURLsUseSecuritySettingsDeepLink() {
 func accessibilityPaneTitleFollowsSystemSettingsRename() {
     let macOS26 = OperatingSystemVersion(majorVersion: 26, minorVersion: 0, patchVersion: 0)
     let macOS27 = OperatingSystemVersion(majorVersion: 27, minorVersion: 0, patchVersion: 0)
+    let macOS272 = OperatingSystemVersion(majorVersion: 27, minorVersion: 2, patchVersion: 0)
+    let macOS273 = OperatingSystemVersion(majorVersion: 27, minorVersion: 3, patchVersion: 0)
+    let macOS28 = OperatingSystemVersion(majorVersion: 28, minorVersion: 0, patchVersion: 0)
 
     #expect(
         PermissionFlowResources.accessibilityName(operatingSystemVersion: macOS26)
@@ -34,14 +37,36 @@ func accessibilityPaneTitleFollowsSystemSettingsRename() {
         PermissionFlowResources.accessibilityName(operatingSystemVersion: macOS27)
             == PermissionFlowResources.deviceControlAndDataAccessNameKey
     )
+    #expect(
+        PermissionFlowResources.accessibilityName(operatingSystemVersion: macOS272)
+            == PermissionFlowResources.deviceControlAndDataAccessNameKey
+    )
+    #expect(
+        PermissionFlowResources.accessibilityName(operatingSystemVersion: macOS273)
+            == PermissionFlowResources.systemAndAppProtectionOverrideNameKey
+    )
+    #expect(
+        PermissionFlowResources.accessibilityName(operatingSystemVersion: macOS28)
+            == PermissionFlowResources.systemAndAppProtectionOverrideNameKey
+    )
     #expect(PermissionFlowResources.accessibilityNameKey == "permission_flow.pane.accessibility")
     #expect(
         PermissionFlowResources.deviceControlAndDataAccessNameKey
             == "permission_flow.pane.device_control_and_data_access"
     )
+    #expect(
+        PermissionFlowResources.systemAndAppProtectionOverrideNameKey
+            == "permission_flow.pane.system_and_app_protection_override"
+    )
 
     #expect(PermissionFlowPane.usesDeviceControlAndDataAccessTitle(operatingSystemVersion: macOS26) == false)
     #expect(PermissionFlowPane.usesDeviceControlAndDataAccessTitle(operatingSystemVersion: macOS27))
+    #expect(PermissionFlowPane.usesDeviceControlAndDataAccessTitle(operatingSystemVersion: macOS272))
+    #expect(PermissionFlowPane.usesDeviceControlAndDataAccessTitle(operatingSystemVersion: macOS273) == false)
+    #expect(
+        PermissionFlowResources.usesSystemAndAppProtectionOverrideTitle(operatingSystemVersion: macOS272) == false
+    )
+    #expect(PermissionFlowResources.usesSystemAndAppProtectionOverrideTitle(operatingSystemVersion: macOS273))
 
     #expect(
         PermissionFlowPane.accessibility.localizedTitle(
@@ -57,9 +82,21 @@ func accessibilityPaneTitleFollowsSystemSettingsRename() {
     )
     #expect(
         PermissionFlowPane.accessibility.localizedTitle(
+            localeIdentifier: "en",
+            operatingSystemVersion: macOS273
+        ) == "System & App Protection Override"
+    )
+    #expect(
+        PermissionFlowPane.accessibility.localizedTitle(
             localeIdentifier: "zh-Hans",
             operatingSystemVersion: macOS27
         ) == "设备控制和数据访问"
+    )
+    #expect(
+        PermissionFlowPane.accessibility.localizedTitle(
+            localeIdentifier: "zh-Hans",
+            operatingSystemVersion: macOS273
+        ) == "系统与App保护覆盖"
     )
     #expect(
         PermissionFlowPane.accessibility.localizedTitle(
@@ -68,12 +105,22 @@ func accessibilityPaneTitleFollowsSystemSettingsRename() {
         ) == "裝置控制和資料取用"
     )
     #expect(
+        PermissionFlowPane.accessibility.localizedTitle(
+            localeIdentifier: "zh-Hant",
+            operatingSystemVersion: macOS273
+        ) == "覆蓋系統與App防護"
+    )
+    #expect(
         PermissionFlowResources.accessibilityNameResource(operatingSystemVersion: macOS26).key
             == PermissionFlowResources.accessibilityNameKey
     )
     #expect(
         PermissionFlowResources.accessibilityNameResource(operatingSystemVersion: macOS27).key
             == PermissionFlowResources.deviceControlAndDataAccessNameKey
+    )
+    #expect(
+        PermissionFlowResources.accessibilityNameResource(operatingSystemVersion: macOS273).key
+            == PermissionFlowResources.systemAndAppProtectionOverrideNameKey
     )
 }
 
@@ -103,9 +150,31 @@ func localizedStringResolvesNameKeyFromPackageBundle() {
             localeIdentifier: "zh-Hant"
         ) == "裝置控制和資料取用"
     )
+    #expect(
+        PermissionFlowResources.localizedString(
+            for: PermissionFlowResources.systemAndAppProtectionOverrideNameKey,
+            localeIdentifier: "en"
+        ) == "System & App Protection Override"
+    )
+    #expect(
+        PermissionFlowResources.localizedString(
+            for: PermissionFlowResources.systemAndAppProtectionOverrideNameKey,
+            localeIdentifier: "zh-Hans"
+        ) == "系统与App保护覆盖"
+    )
+    #expect(
+        PermissionFlowResources.localizedString(
+            for: PermissionFlowResources.systemAndAppProtectionOverrideNameKey,
+            localeIdentifier: "zh-Hant"
+        ) == "覆蓋系統與App防護"
+    )
     let currentNameKey = PermissionFlowResources.accessibilityName()
     let currentName = PermissionFlowResources.localizedString(for: currentNameKey, localeIdentifier: "en")
-    #expect(currentName == "Accessibility" || currentName == "Device Control and Data Access")
+    #expect(
+        currentName == "Accessibility"
+            || currentName == "Device Control and Data Access"
+            || currentName == "System & App Protection Override"
+    )
     #expect(
         PermissionFlowResources.localizedStringResource(for: PermissionFlowResources.accessibilityNameKey).key
             == PermissionFlowResources.accessibilityNameKey
@@ -114,6 +183,11 @@ func localizedStringResolvesNameKeyFromPackageBundle() {
         PermissionFlowResources.localizedStringResource(
             for: PermissionFlowResources.deviceControlAndDataAccessNameKey
         ).key == PermissionFlowResources.deviceControlAndDataAccessNameKey
+    )
+    #expect(
+        PermissionFlowResources.localizedStringResource(
+            for: PermissionFlowResources.systemAndAppProtectionOverrideNameKey
+        ).key == PermissionFlowResources.systemAndAppProtectionOverrideNameKey
     )
 }
 
