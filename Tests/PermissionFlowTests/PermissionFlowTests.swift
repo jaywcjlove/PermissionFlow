@@ -221,6 +221,65 @@ func controllerAcceptsOnlyUniqueAppBundles() {
 }
 
 #if os(macOS)
+@Test(arguments: PermissionFlowPane.allCases)
+func pickerInstructionsAreLimitedToAffectedPanesAndVersions(_ pane: PermissionFlowPane) {
+    func guide(_ major: Int, _ minor: Int, _ patch: Int = 0) -> PermissionFlowPane.PickerGuide? {
+        pane.pickerGuide(
+            operatingSystemVersion: .init(majorVersion: major, minorVersion: minor, patchVersion: patch)
+        )
+    }
+
+    #expect(guide(26, 5) == nil)
+    #expect(guide(27, 2, 1) == nil)
+    let affected: [PermissionFlowPane] = [.accessibility, .fullDiskAccess, .inputMonitoring, .screenRecording]
+    let usesPicker = affected.contains(pane)
+    #expect((guide(27, 3) != nil) == usesPicker)
+    #expect((guide(27, 4) != nil) == usesPicker)
+    #expect((guide(28, 0) != nil) == usesPicker)
+    if usesPicker {
+        #expect(pane.supportsFloatingAuthorizationPanel)
+    }
+}
+
+@Test
+func pickerInstructionsIdentifyTheRightControlsAndApp() throws {
+    let version = OperatingSystemVersion(majorVersion: 27, minorVersion: 3, patchVersion: 0)
+    let expected: [PermissionFlowPane: String] = [
+        .accessibility: "Recently Requested",
+        .fullDiskAccess: "Open Full Disk Access",
+        .inputMonitoring: "Input Monitoring",
+        .screenRecording: "upper +"
+    ]
+    for (pane, control) in expected {
+        let guide = try #require(pane.pickerGuide(operatingSystemVersion: version))
+        let instructions = guide.instructions(appName: "Example **测试**", localeIdentifier: "en")
+        #expect(instructions.range(of: control) != nil)
+        let app = try #require(instructions.range(of: "Example **测试**"))
+        #expect(instructions[app].inlinePresentationIntent == .stronglyEmphasized)
+    }
+    let guide = try #require(PermissionFlowPane.fullDiskAccess.pickerGuide(operatingSystemVersion: version))
+    let localized = guide.instructions(appName: "示例", localeIdentifier: "zh-Hans")
+    #expect(localized.range(of: "完全磁盘访问权限") != nil)
+    #expect(localized.range(of: "示例") != nil)
+}
+
+@Test
+@MainActor
+func pickerCopiesThePreferredAppAsAPlainFilePath() throws {
+    let app = URL(fileURLWithPath: "/Applications/Example 测试.app")
+    let controller = PermissionFlowController(configuration: .init(requiredAppURLs: [app]))
+    let pasteboard = NSPasteboard.withUniqueName()
+    defer { pasteboard.releaseGlobally() }
+
+    let preferred = try #require(controller.preferredAppURL)
+    #expect(AppPathCopyView.copyPath(preferred, to: pasteboard))
+    #expect(pasteboard.string(forType: .string) == app.path)
+
+    let remote = try #require(URL(string: "https://example.com/Other.app"))
+    #expect(!AppPathCopyView.copyPath(remote, to: pasteboard))
+    #expect(pasteboard.string(forType: .string) == app.path)
+}
+
 @Test
 @MainActor
 func statusStoreInitPublishesRealStatesWithoutASecondWrite() {

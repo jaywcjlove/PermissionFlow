@@ -21,3 +21,11 @@
 "permission_flow.button.granted" = "許可済み";
 "permission_flow.button.open" = "開く";
 "permission_flow.button.checking" = "確認中...";
+"permission_flow.picker.accessibility" = "「システムとアプリの保護の上書き」で「+」をクリックし、「最近の要求」から %@ を選ぶか、「アプリを選択…」を使います。";
+"permission_flow.picker.full_disk_access" = "必要に応じて「フルディスクアクセス」を開き、%@ を選ぶか「+」で追加します。";
+"permission_flow.picker.input_monitoring" = "「入力監視」で %@ をオンにします。リストにない場合は「+」で追加します。";
+"permission_flow.picker.screen_recording" = "上の画面収録リストで %@ をオンにします。リストにない場合は上の「+」で追加します。";
+"permission_flow.picker.copy" = "アプリのパスをコピー";
+"permission_flow.picker.copied" = "コピー済み";
+"permission_flow.picker.failed" = "コピー失敗";
+"permission_flow.picker.paste" = "ファイル選択画面で ⇧⌘G を押してパスをペーストします。";

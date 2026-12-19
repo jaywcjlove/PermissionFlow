@@ -9,6 +9,7 @@ final class FloatingDropPanel: NSPanel {
     private weak var panelController: PermissionFlowController?
     private let hostingView: NSHostingView<AnyView>
     private let sizingView: NSHostingView<AnyView>
+    private var sizingWidth: CGFloat?
     private let initialPanelWidth: CGFloat = 420
 
     /// System Settings has a leading sidebar. Matching the trailing content
@@ -99,6 +100,7 @@ final class FloatingDropPanel: NSPanel {
         let panelView = Self.makePanelView(controller: panelController, localeIdentifier: localeIdentifier)
         hostingView.rootView = panelView
         sizingView.rootView = panelView
+        sizingWidth = nil
     }
 
     /// The panel intentionally stays non-activating so System Settings remains
@@ -378,6 +380,13 @@ final class FloatingDropPanel: NSPanel {
     /// Measures the SwiftUI content at a specific width so the panel height can
     /// fit its dynamic contents before being positioned or animated.
     private func measuredPanelHeight(for width: CGFloat) -> CGFloat {
+        // fittingSize otherwise reports the ideal, unwrapped text height.
+        // Constrain only the picker guide and reset when returning to a drag card.
+        let guideWidth = panelController?.currentPane?.pickerGuide() == nil ? nil : width
+        if sizingWidth != guideWidth {
+            sizingWidth = guideWidth
+            sizingView.rootView = AnyView(hostingView.rootView.frame(width: guideWidth))
+        }
         sizingView.setFrameSize(NSSize(width: width, height: sizingHeightLimit))
         sizingView.layoutSubtreeIfNeeded()
         return max(minimumPanelHeight, sizingView.fittingSize.height)

@@ -8,9 +8,8 @@ public enum PermissionFlowPane: String, CaseIterable, Codable, Sendable {
     case appManagement
     /// Accessibility permissions list.
     ///
-    /// On macOS 27 and later, System Settings labels this page
-    /// "Device Control and Data Access". The deeplink remains
-    /// `Privacy_Accessibility`.
+    /// The `Privacy_Accessibility` deeplink opens Device Control and Data
+    /// Access on macOS 27.0–27.2 and System & App Protection Override on 27.3.
     case accessibility
     /// Bluetooth permissions list.
     case bluetooth
@@ -60,13 +59,65 @@ public enum PermissionFlowPane: String, CaseIterable, Codable, Sendable {
         }
     }
 
-    /// Whether this pane supports the app-list drag authorization panel.
+    /// Whether this pane supports the floating authorization guide.
     public var supportsFloatingAuthorizationPanel: Bool {
         switch self {
         case .calendars, .camera, .microphone, .reminders:
             false
         default:
             true
+        }
+    }
+
+    struct PickerGuide {
+        let key: String
+        let fallback: String
+
+        func instructions(appName: String, localeIdentifier: String?) -> AttributedString {
+            var text = AttributedString(PermissionFlowLocalizer.string(
+                key, defaultValue: fallback, localeIdentifier: localeIdentifier
+            ))
+            // Insert the literal name at the placeholder, even when the same
+            // word occurs in the pane title or the name contains Markdown.
+            if let placeholder = text.range(of: "%@") {
+                var name = AttributedString(appName)
+                name.inlinePresentationIntent = .stronglyEmphasized
+                text.replaceSubrange(placeholder, with: name)
+            }
+            return text
+        }
+    }
+
+    /// A nil result keeps the existing panel behavior. Keep the version
+    /// boundary here so we can narrow it if Settings restores drag support.
+    func pickerGuide(
+        operatingSystemVersion version: OperatingSystemVersion = ProcessInfo.processInfo.operatingSystemVersion
+    ) -> PickerGuide? {
+        guard (version.majorVersion, version.minorVersion) >= (27, 3) else { return nil }
+
+        switch self {
+        case .accessibility:
+            return PickerGuide(
+                key: "permission_flow.picker.accessibility",
+                fallback: "Click + in System & App Protection Override. Select %@ under Recently Requested or click Choose App…"
+            )
+        case .fullDiskAccess:
+            return PickerGuide(
+                key: "permission_flow.picker.full_disk_access",
+                fallback: "Open Full Disk Access if needed. Select %@ or click + to add it."
+            )
+        case .inputMonitoring:
+            return PickerGuide(
+                key: "permission_flow.picker.input_monitoring",
+                fallback: "Turn on %@ in Input Monitoring. If it’s missing, click + to add it."
+            )
+        case .screenRecording:
+            return PickerGuide(
+                key: "permission_flow.picker.screen_recording",
+                fallback: "For screen recording, turn on %@ in the upper list. Use the upper + to add it."
+            )
+        default:
+            return nil
         }
     }
 

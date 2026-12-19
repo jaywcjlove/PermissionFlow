@@ -21,3 +21,11 @@
 "permission_flow.button.granted" = "Granted";
 "permission_flow.button.open" = "Open";
 "permission_flow.button.checking" = "Checking...";
+"permission_flow.picker.accessibility" = "Click + in System & App Protection Override. Select %@ under Recently Requested or click Choose App…";
+"permission_flow.picker.full_disk_access" = "Open Full Disk Access if needed. Select %@ or click + to add it.";
+"permission_flow.picker.input_monitoring" = "Turn on %@ in Input Monitoring. If it’s missing, click + to add it.";
+"permission_flow.picker.screen_recording" = "For screen recording, turn on %@ in the upper list. Use the upper + to add it.";
+"permission_flow.picker.copy" = "Copy App Path";
+"permission_flow.picker.copied" = "Copied";
+"permission_flow.picker.failed" = "Copy Failed";
+"permission_flow.picker.paste" = "In the chooser, press ⇧⌘G and paste.";

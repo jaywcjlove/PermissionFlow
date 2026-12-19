@@ -21,3 +21,11 @@
 "permission_flow.button.granted" = "已授權";
 "permission_flow.button.open" = "開啟";
 "permission_flow.button.checking" = "檢查中...";
+"permission_flow.picker.accessibility" = "在「覆蓋系統與App防護」中按一下「+」。從「最近要求」選取 %@，或按一下「選擇 App⋯」。";
+"permission_flow.picker.full_disk_access" = "如有需要，請打開「完全取用磁碟」。選取 %@，或按一下「+」加入。";
+"permission_flow.picker.input_monitoring" = "在「輸入監控」中開啟 %@ 旁的開關。若列表中沒有此 App，請按一下「+」加入。";
+"permission_flow.picker.screen_recording" = "在上方的螢幕錄製列表中開啟 %@ 旁的開關。若列表中沒有此 App，請按一下上方的「+」加入。";
+"permission_flow.picker.copy" = "拷貝 App 路徑";
+"permission_flow.picker.copied" = "已拷貝";
+"permission_flow.picker.failed" = "拷貝失敗";
+"permission_flow.picker.paste" = "在檔案選擇視窗中按 ⇧⌘G，貼上路徑。";
