@@ -42,6 +42,7 @@ struct PermissionFlowPanelView: View {
                         .frame(maxWidth: .infinity)
                     } else if primaryApp.isFileURL {
                         AppPathCopyView(url: primaryApp, localeIdentifier: controller.localeIdentifier)
+                            .id(primaryApp)
                     }
                 }
             }
@@ -71,7 +72,7 @@ struct PermissionFlowPanelView: View {
         )
     }
 
-    private func header(guide: PermissionFlowPane.PickerGuide?) -> some View {
+    func header(guide: PermissionFlowPane.PickerGuide?) -> some View {
         HStack(alignment: .top, spacing: 3) {
             if guide != nil {
                 Image(systemName: "plus.circle.fill")
@@ -86,21 +87,28 @@ struct PermissionFlowPanelView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .multilineTextAlignment(.leading)
             HStack(alignment: .top, spacing: 3) {
-                if controller.isSettingsFrontmost == false {
-                    Button {
-                        controller.reopenCurrentSettingsPane()
-                    } label: {
-                        Image(systemName: "gear")
-                            .font(.system(size: 15, weight: .semibold))
-                            .symbolRenderingMode(.palette)
-                            .foregroundStyle(.primary, .secondary.opacity(0.35))
-                    }
-                    .buttonStyle(.borderless)
+                if !controller.isSettingsFrontmost {
+                    reopenButton
+                } else if guide != nil {
+                    // Changing focus doesn't move Settings or trigger a new panel measurement.
+                    reopenButton.hidden()
                 }
                 closeButton
             }
             .layoutPriority(1)
         }
+    }
+
+    private var reopenButton: some View {
+        Button {
+            controller.reopenCurrentSettingsPane()
+        } label: {
+            Image(systemName: "gear")
+                .font(.system(size: 15, weight: .semibold))
+                .symbolRenderingMode(.palette)
+                .foregroundStyle(.primary, .secondary.opacity(0.35))
+        }
+        .buttonStyle(.borderless)
     }
 
     private var closeButton: some View {

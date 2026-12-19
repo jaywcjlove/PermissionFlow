@@ -5,6 +5,7 @@ import Testing
 @testable import SystemSettingsKit
 #if os(macOS)
 import AppKit
+import SwiftUI
 @testable import PermissionFlowStatusStore
 #endif
 
@@ -261,6 +262,32 @@ func pickerInstructionsIdentifyTheRightControlsAndApp() throws {
     let localized = guide.instructions(appName: "示例", localeIdentifier: "zh-Hans")
     #expect(localized.range(of: "完全磁盘访问权限") != nil)
     #expect(localized.range(of: "示例") != nil)
+}
+
+@Test
+@MainActor
+func pickerHeaderKeepsItsHeightWhenSettingsLosesFocus() throws {
+    let version = OperatingSystemVersion(majorVersion: 27, minorVersion: 3, patchVersion: 0)
+    let guide = try #require(PermissionFlowPane.accessibility.pickerGuide(operatingSystemVersion: version))
+    let app = URL(fileURLWithPath: "/Applications/Example.app")
+
+    for (locale, width) in [("fr", 470.0), ("ru", 240.0)] {
+        let controller = PermissionFlowController(
+            configuration: .init(requiredAppURLs: [app], localeIdentifier: locale)
+        )
+        func headerHeight(frontmost: Bool) -> CGFloat {
+            controller.isSettingsFrontmost = frontmost
+            let header = PermissionFlowPanelView(controller: controller)
+                .header(guide: guide)
+                .frame(width: width - 24) // 12 pt of padding on each side
+            return NSHostingView(rootView: header).fittingSize.height
+        }
+
+        let focused = headerHeight(frontmost: true)
+        #expect(focused > 0)
+        let unfocused = headerHeight(frontmost: false)
+        #expect(unfocused == focused, "Header height changed for \(locale) at \(width) pt")
+    }
 }
 
 @Test

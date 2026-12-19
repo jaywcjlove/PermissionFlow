@@ -55,10 +55,10 @@ struct ContentView: View {
                 .font(.system(size: 32, weight: .bold, design: .rounded))
             VStack(alignment: .leading, spacing: 6) {
 #if os(macOS)
-                Text("Each button opens the corresponding system settings privacy page. Only permission pages that support drag-and-drop app addition will show the floating authorization window. It's recommended to drag in the current Example.app by default.")
+                Text("Open a privacy pane and follow the floating guide to add Example.app. Depending on the permission and macOS version, use the app picker or drag the app into the list.")
                     .font(.system(size: 14))
                     .foregroundStyle(.secondary)
-                Text("Permission pages like Automation and Files & Folders that don't natively support drag-and-drop app addition will only open the settings interface without showing the floating window. Camera, Microphone, Calendars, and Reminders use the system authorization prompt (no floating drag panel).")
+                Text("Automation and Files & Folders open directly in System Settings. Camera, Microphone, Calendars, and Reminders use the system authorization prompt.")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(.primary)
 #else
@@ -513,7 +513,7 @@ struct ContentView: View {
                 symbolName: "figure.wave",
                 tint: .blue,
                 buttonTitle: "Open Accessibility",
-                helperText: "Supports drag-and-drop: \(Bundle.main.bundleURL.lastPathComponent)",
+                helperText: "Follow the guide for \(Bundle.main.bundleURL.lastPathComponent)",
                 localeIdentifier: localizationTestLocale
             ) { controller, sourceFrame in
                 controller.authorize(
@@ -527,7 +527,7 @@ struct ContentView: View {
                 symbolName: "externaldrive",
                 tint: .indigo,
                 buttonTitle: "Open Full Disk Access",
-                helperText: "Supports drag-and-drop: \(Bundle.main.bundleURL.lastPathComponent)",
+                helperText: "Follow the guide for \(Bundle.main.bundleURL.lastPathComponent)",
                 localeIdentifier: localizationTestLocale
             ) { controller, sourceFrame in
                 controller.authorize(
@@ -587,7 +587,7 @@ struct ContentView: View {
                 symbolName: "keyboard",
                 tint: .mint,
                 buttonTitle: "Open Input Monitoring",
-                helperText: "Supports drag-and-drop: \(Bundle.main.bundleURL.lastPathComponent)",
+                helperText: "Follow the guide for \(Bundle.main.bundleURL.lastPathComponent)",
                 localeIdentifier: localizationTestLocale
             ) { controller, sourceFrame in
                 controller.authorize(
@@ -619,7 +619,7 @@ struct ContentView: View {
                 symbolName: "display",
                 tint: .green,
                 buttonTitle: "Open Screen Recording",
-                helperText: "Supports drag-and-drop: \(Bundle.main.bundleURL.lastPathComponent)",
+                helperText: "Follow the guide for \(Bundle.main.bundleURL.lastPathComponent)",
                 localeIdentifier: localizationTestLocale
             ) { controller, sourceFrame in
                 controller.authorize(
