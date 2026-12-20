@@ -10,6 +10,18 @@ import SwiftUI
 #endif
 
 @Test
+func systemSettingsExposesPackageVersion() {
+    #expect(SystemSettings.version == "3.0.0")
+}
+
+#if os(macOS)
+@Test
+func permissionFlowVersionMatchesPackageVersion() {
+    #expect(PermissionFlow.version == SystemSettings.version)
+}
+#endif
+
+@Test
 func paneURLsUseSecuritySettingsDeepLink() {
     #expect(
         PermissionFlowPane.fullDiskAccess.settingsURL.absoluteString ==

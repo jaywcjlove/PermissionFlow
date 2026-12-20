@@ -863,6 +863,18 @@ PermissionFlowButton(
 
 省略自定义 `title` / `label` 时，默认标题会跟随 SwiftUI environment locale。详见 [本地化](#本地化)。
 
+### `PermissionFlow.version`
+
+运行时包版本，与发布用的 git tag 保持一致：
+
+```swift
+import PermissionFlow
+
+print(PermissionFlow.version) // 3.0.0
+```
+
+`SystemSettingsKit` 通过 `SystemSettings.version` 暴露同一版本号。
+
 ### `PermissionFlow.makeController`
 
 创建一个可复用的控制器：
@@ -979,6 +991,16 @@ public enum PermissionFlowResources {
 ```
 
 包内 UI（`PermissionFlowButton`、悬浮面板、拖拽卡片）已统一走上述可容错路径。
+
+### `SystemSettings.version`
+
+仅依赖 `SystemSettingsKit` 时，可通过该属性读取运行时包版本：
+
+```swift
+import SystemSettingsKit
+
+print(SystemSettings.version) // 3.0.0
+```
 
 ### `SystemSettings.open`
 

@@ -869,6 +869,18 @@ PermissionFlowButton(
 
 Default titles follow the SwiftUI environment locale when you omit a custom `title` / `label`. See [Localization](#localization).
 
+### `PermissionFlow.version`
+
+Runtime package version. This value matches the published git tag:
+
+```swift
+import PermissionFlow
+
+print(PermissionFlow.version) // 3.0.0
+```
+
+`SystemSettingsKit` exposes the same value as `SystemSettings.version`.
+
 ### `PermissionFlow.makeController`
 
 Creates a reusable controller:
@@ -985,6 +997,16 @@ public enum PermissionFlowResources {
 ```
 
 Package UI (`PermissionFlowButton`, floating panel, drag card) already uses this resilient path internally.
+
+### `SystemSettings.version`
+
+Runtime package version for hosts that depend on `SystemSettingsKit` only:
+
+```swift
+import SystemSettingsKit
+
+print(SystemSettings.version) // 3.0.0
+```
 
 ### `SystemSettings.open`
 
