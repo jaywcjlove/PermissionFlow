@@ -24,8 +24,11 @@
 "permission_flow.button.checking" = "Vérification...";
 "permission_flow.picker.app_management" = "Activez %@ dans « Gestion des apps ». Si l’app ne figure pas dans la liste, cliquez sur + pour l’ajouter.";
 "permission_flow.picker.accessibility" = "Dans « Ignorer les protections du système et des apps », cliquez sur +. Sélectionnez %@ sous « Demande récente » ou cliquez sur « Choisir une app… ».";
+"permission_flow.picker.bluetooth" = "Activez %@ dans « Bluetooth ». Si l’app ne figure pas dans la liste, cliquez sur + pour l’ajouter.";
+"permission_flow.picker.developer_tools" = "Activez %@ dans « Outils de développement ». Si l’app ne figure pas dans la liste, cliquez sur + pour l’ajouter.";
 "permission_flow.picker.full_disk_access" = "Si nécessaire, ouvrez « Accès complet au disque ». Sélectionnez %@ ou cliquez sur + pour l’ajouter.";
 "permission_flow.picker.input_monitoring" = "Activez %@ dans « Surveillance de l’entrée ». Si l’app ne figure pas dans la liste, cliquez sur + pour l’ajouter.";
+"permission_flow.picker.media_apple_music" = "Activez %@ dans « Médias et Apple Music ». Si l’app ne figure pas dans la liste, cliquez sur + pour l’ajouter.";
 "permission_flow.picker.screen_recording" = "Activez %@ dans la liste du haut pour l’enregistrement de l’écran. Si l’app n’y figure pas, ajoutez-la avec le + du haut.";
 "permission_flow.picker.copy" = "Copier le chemin de l’app";
 "permission_flow.picker.copied" = "Chemin copié";

@@ -24,8 +24,11 @@
 "permission_flow.button.checking" = "检查中...";
 "permission_flow.picker.app_management" = "在“App管理”中打开 %@ 旁的开关。如果列表中没有此 App，请点按“+”添加。";
 "permission_flow.picker.accessibility" = "在“系统与App保护覆盖”中点按“+”。从“最近请求”中选择 %@，或点按“选取App…”。";
+"permission_flow.picker.bluetooth" = "在“蓝牙”中打开 %@ 旁的开关。如果列表中没有此 App，请点按“+”添加。";
+"permission_flow.picker.developer_tools" = "在“开发者工具”中打开 %@ 旁的开关。如果列表中没有此 App，请点按“+”添加。";
 "permission_flow.picker.full_disk_access" = "如果还在“隐私与安全性”页面，请打开“完全磁盘访问权限”。选择 %@，或点按“+”添加。";
 "permission_flow.picker.input_monitoring" = "在“输入监控”中打开 %@ 旁的开关。如果列表中没有此 App，请点按“+”添加。";
+"permission_flow.picker.media_apple_music" = "在“媒体与Apple Music”中打开 %@ 旁的开关。如果列表中没有此 App，请点按“+”添加。";
 "permission_flow.picker.screen_recording" = "在上方的录屏列表中打开 %@ 旁的开关。如果列表中没有此 App，请点按上方的“+”添加。";
 "permission_flow.picker.copy" = "拷贝 App 路径";
 "permission_flow.picker.copied" = "已拷贝";

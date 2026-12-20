@@ -557,7 +557,7 @@ struct ContentView: View {
                 symbolName: "hammer",
                 tint: .orange,
                 buttonTitle: "Open Developer Tools",
-                helperText: "Supports drag-and-drop: \(Bundle.main.bundleURL.lastPathComponent)",
+                helperText: "Follow the guide for \(Bundle.main.bundleURL.lastPathComponent)",
                 localeIdentifier: localizationTestLocale
             ) { controller, sourceFrame in
                 controller.authorize(
@@ -572,7 +572,7 @@ struct ContentView: View {
                 symbolName: "bolt.horizontal.circle",
                 tint: .blue,
                 buttonTitle: "Open Bluetooth",
-                helperText: "Supports drag-and-drop: \(Bundle.main.bundleURL.lastPathComponent)",
+                helperText: "Follow the guide for \(Bundle.main.bundleURL.lastPathComponent)",
                 localeIdentifier: localizationTestLocale
             ) { controller, sourceFrame in
                 controller.authorize(
@@ -602,7 +602,7 @@ struct ContentView: View {
                 symbolName: "music.note.list",
                 tint: .red,
                 buttonTitle: "Open Media & Apple Music",
-                helperText: "Supports drag-and-drop: \(Bundle.main.bundleURL.lastPathComponent)",
+                helperText: "Follow the guide for \(Bundle.main.bundleURL.lastPathComponent)",
                 localeIdentifier: localizationTestLocale
             ) { controller, sourceFrame in
                 controller.authorize(

@@ -24,8 +24,11 @@
 "permission_flow.button.checking" = "Checking...";
 "permission_flow.picker.app_management" = "Turn on %@ in App Management. If it’s missing, click + to add it.";
 "permission_flow.picker.accessibility" = "Click + in System & App Protection Override. Select %@ under Recently Requested or click Choose App…";
+"permission_flow.picker.bluetooth" = "Turn on %@ in Bluetooth. If it’s missing, click + to add it.";
+"permission_flow.picker.developer_tools" = "Turn on %@ in Developer Tools. If it’s missing, click + to add it.";
 "permission_flow.picker.full_disk_access" = "Open Full Disk Access if needed. Select %@ or click + to add it.";
 "permission_flow.picker.input_monitoring" = "Turn on %@ in Input Monitoring. If it’s missing, click + to add it.";
+"permission_flow.picker.media_apple_music" = "Turn on %@ in Media & Apple Music. If it’s missing, click + to add it.";
 "permission_flow.picker.screen_recording" = "For screen recording, turn on %@ in the upper list. Use the upper + to add it.";
 "permission_flow.picker.copy" = "Copy App Path";
 "permission_flow.picker.copied" = "Copied";

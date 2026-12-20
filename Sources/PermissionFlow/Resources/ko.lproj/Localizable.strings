@@ -24,8 +24,11 @@
 "permission_flow.button.checking" = "확인 중...";
 "permission_flow.picker.app_management" = "‘앱 관리’에서 %@을(를) 켜세요. 목록에 없으면 +를 클릭하여 추가하세요.";
 "permission_flow.picker.accessibility" = "‘시스템 및 앱 보호 기능 오버라이드’에서 +를 클릭하세요. ‘최근 요청’에서 %@을(를) 선택하거나 ‘앱 선택…’을 클릭하세요.";
+"permission_flow.picker.bluetooth" = "‘Bluetooth’에서 %@을(를) 켜세요. 목록에 없으면 +를 클릭하여 추가하세요.";
+"permission_flow.picker.developer_tools" = "‘개발자 도구’에서 %@을(를) 켜세요. 목록에 없으면 +를 클릭하여 추가하세요.";
 "permission_flow.picker.full_disk_access" = "필요한 경우 ‘전체 디스크 접근 권한’을 여세요. %@을(를) 선택하거나 +를 클릭하여 추가하세요.";
 "permission_flow.picker.input_monitoring" = "‘입력 모니터링’에서 %@을(를) 켜세요. 목록에 없으면 +를 클릭하여 추가하세요.";
+"permission_flow.picker.media_apple_music" = "‘미디어 및 Apple Music’에서 %@을(를) 켜세요. 목록에 없으면 +를 클릭하여 추가하세요.";
 "permission_flow.picker.screen_recording" = "상단 화면 기록 목록에서 %@을(를) 켜세요. 목록에 없으면 위쪽 +를 클릭하여 추가하세요.";
 "permission_flow.picker.copy" = "앱 경로 복사";
 "permission_flow.picker.copied" = "복사됨";

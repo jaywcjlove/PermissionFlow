@@ -145,7 +145,7 @@ package 地址和安装入口与之前保持一致。现在变化的是 product 
 
 ## 支持的权限页面
 
-在 **macOS 27.3 及更高版本**中，悬浮面板会引导用户通过系统选择器为 `.appManagement`、`.accessibility`、`.fullDiskAccess`、`.inputMonitoring` 和 `.screenRecording` 选择 App。如果完全磁盘访问权限的链接只打开了“隐私与安全性”，请手动打开“完全磁盘访问权限”。要在文件选取窗口中定位 App，请点按“拷贝 App 路径”，在选取窗口中按 **⇧⌘G**，然后粘贴路径。
+在 **macOS 27.3 及更高版本**中，悬浮面板会引导用户通过系统选择器为 `.appManagement`、`.accessibility`、`.bluetooth`、`.developerTools`、`.fullDiskAccess`、`.inputMonitoring`、`.mediaAppleMusic` 和 `.screenRecording` 选择 App。如果完全磁盘访问权限的链接只打开了“隐私与安全性”，请手动打开“完全磁盘访问权限”。要在文件选取窗口中定位 App，请点按“拷贝 App 路径”，在选取窗口中按 **⇧⌘G**，然后粘贴路径。
 
 其他权限页的行为保持不变。`.camera`、`.microphone`、`.calendars` 和 `.reminders` 使用系统授权弹窗并打开系统设置，不显示悬浮面板。
 

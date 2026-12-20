@@ -318,7 +318,10 @@ func pickerInstructionsAreLimitedToAffectedPanesAndVersions(_ pane: PermissionFl
 
     #expect(guide(26, 5) == nil)
     #expect(guide(27, 2, 1) == nil)
-    let affected: [PermissionFlowPane] = [.appManagement, .accessibility, .fullDiskAccess, .inputMonitoring, .screenRecording]
+    let affected: [PermissionFlowPane] = [
+        .appManagement, .accessibility, .bluetooth, .developerTools,
+        .fullDiskAccess, .inputMonitoring, .mediaAppleMusic, .screenRecording
+    ]
     let usesPicker = affected.contains(pane)
     #expect((guide(27, 3) != nil) == usesPicker)
     #expect((guide(27, 4) != nil) == usesPicker)
@@ -334,8 +337,11 @@ func pickerInstructionsIdentifyTheRightControlsAndApp() throws {
     let expected: [PermissionFlowPane: String] = [
         .appManagement: "App Management",
         .accessibility: "Recently Requested",
+        .bluetooth: "Bluetooth",
+        .developerTools: "Developer Tools",
         .fullDiskAccess: "Open Full Disk Access",
         .inputMonitoring: "Input Monitoring",
+        .mediaAppleMusic: "Media & Apple Music",
         .screenRecording: "upper +"
     ]
     for (pane, control) in expected {
@@ -353,6 +359,12 @@ func pickerInstructionsIdentifyTheRightControlsAndApp() throws {
     let localizedAppManagement = appManagement.instructions(appName: "示例", localeIdentifier: "zh-Hans")
     #expect(localizedAppManagement.range(of: "App管理") != nil)
     #expect(localizedAppManagement.range(of: "示例") != nil)
+    let bluetooth = try #require(PermissionFlowPane.bluetooth.pickerGuide(operatingSystemVersion: version))
+    #expect(bluetooth.instructions(appName: "示例", localeIdentifier: "zh-Hans").range(of: "蓝牙") != nil)
+    let developerTools = try #require(PermissionFlowPane.developerTools.pickerGuide(operatingSystemVersion: version))
+    #expect(developerTools.instructions(appName: "示例", localeIdentifier: "zh-Hans").range(of: "开发者工具") != nil)
+    let media = try #require(PermissionFlowPane.mediaAppleMusic.pickerGuide(operatingSystemVersion: version))
+    #expect(media.instructions(appName: "示例", localeIdentifier: "zh-Hans").range(of: "媒体与Apple Music") != nil)
 }
 
 @Test

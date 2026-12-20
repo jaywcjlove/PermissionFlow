@@ -108,6 +108,16 @@ public enum PermissionFlowPane: String, CaseIterable, Codable, Sendable {
                 key: "permission_flow.picker.accessibility",
                 fallback: "Click + in System & App Protection Override. Select %@ under Recently Requested or click Choose App…"
             )
+        case .bluetooth:
+            return PickerGuide(
+                key: "permission_flow.picker.bluetooth",
+                fallback: "Turn on %@ in Bluetooth. If it’s missing, click + to add it."
+            )
+        case .developerTools:
+            return PickerGuide(
+                key: "permission_flow.picker.developer_tools",
+                fallback: "Turn on %@ in Developer Tools. If it’s missing, click + to add it."
+            )
         case .fullDiskAccess:
             return PickerGuide(
                 key: "permission_flow.picker.full_disk_access",
@@ -117,6 +127,11 @@ public enum PermissionFlowPane: String, CaseIterable, Codable, Sendable {
             return PickerGuide(
                 key: "permission_flow.picker.input_monitoring",
                 fallback: "Turn on %@ in Input Monitoring. If it’s missing, click + to add it."
+            )
+        case .mediaAppleMusic:
+            return PickerGuide(
+                key: "permission_flow.picker.media_apple_music",
+                fallback: "Turn on %@ in Media & Apple Music. If it’s missing, click + to add it."
             )
         case .screenRecording:
             return PickerGuide(

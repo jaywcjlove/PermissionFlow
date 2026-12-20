@@ -146,7 +146,7 @@ Platform support:
 
 ## Supported Permission Panes
 
-On **macOS 27.3 and later**, the floating panel guides users through the app picker for `.appManagement`, `.accessibility`, `.fullDiskAccess`, `.inputMonitoring`, and `.screenRecording`. If the Full Disk Access link stops at Privacy & Security, open **Full Disk Access** there. To locate the app in the file chooser, click **Copy App Path**, press **⇧⌘G** in the chooser, and paste the path.
+On **macOS 27.3 and later**, the floating panel guides users through the app picker for `.appManagement`, `.accessibility`, `.bluetooth`, `.developerTools`, `.fullDiskAccess`, `.inputMonitoring`, `.mediaAppleMusic`, and `.screenRecording`. If the Full Disk Access link stops at Privacy & Security, open **Full Disk Access** there. To locate the app in the file chooser, click **Copy App Path**, press **⇧⌘G** in the chooser, and paste the path.
 
 Other panes keep their usual behavior. `.camera`, `.microphone`, `.calendars`, and `.reminders` use the system permission prompt and open System Settings without a panel.
 
