@@ -290,6 +290,35 @@ func pickerHeaderKeepsItsHeightWhenSettingsLosesFocus() throws {
     }
 }
 
+@Test(.enabled(if: PermissionFlowPane.accessibility.pickerGuide() != nil))
+@MainActor
+func pickerLaunchUsesTheNewLocaleHeightThroughoutTheAnimation() {
+    let app = URL(fileURLWithPath: "/Applications/PermissionFlowExampleTestApplication.app")
+    let controller = PermissionFlowController(
+        configuration: .init(requiredAppURLs: [app], localeIdentifier: "en")
+    )
+    controller.currentPane = .accessibility
+    let panel = FloatingDropPanel(controller: controller)
+    defer { panel.close() }
+
+    // Prepare the flight without showing a window or starting a timer.
+    let anchor = CGPoint(x: 120, y: 400)
+    let settings = CGRect(x: 100, y: 290, width: 700, height: 640)
+    panel.prepareLaunch(from: anchor, to: settings.offsetBy(dx: 0, dy: 80))
+    panel.snap(to: settings)
+    let english = panel.launchFrame(at: 1)
+    controller.setLocaleIdentifier("fr")
+    panel.updateLocaleIdentifier("fr")
+    let halfway = panel.launchFrame(at: 0.5)
+    let destination = panel.launchFrame(at: 1)
+
+    panel.prepareLaunch(from: anchor, to: settings)
+    let french = panel.launchFrame(at: 1)
+    #expect(french.height > english.height)
+    #expect(halfway.size == french.size)
+    #expect(destination == french)
+}
+
 @Test
 @MainActor
 func pickerCopiesThePreferredAppAsAPlainFilePath() throws {

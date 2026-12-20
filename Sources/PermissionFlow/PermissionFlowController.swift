@@ -24,7 +24,7 @@ public final class PermissionFlowController: ObservableObject {
     }
 
     /// The permission pane currently being guided.
-    @Published public private(set) var currentPane: PermissionFlowPane?
+    @Published public internal(set) var currentPane: PermissionFlowPane?
 
     /// Drives the visibility of the "reopen settings" action.
     @Published var isSettingsFrontmost = false
