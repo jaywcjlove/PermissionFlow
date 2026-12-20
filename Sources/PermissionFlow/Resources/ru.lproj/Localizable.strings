@@ -21,3 +21,11 @@
 "permission_flow.button.granted" = "Разрешено";
 "permission_flow.button.open" = "Открыть";
 "permission_flow.button.checking" = "Проверка...";
+"permission_flow.picker.accessibility" = "В разделе «Обход защиты системы и приложений» нажмите «+». Выберите %@ в списке «Недавно запрошено» или нажмите «Выбрать приложение…».";
+"permission_flow.picker.full_disk_access" = "При необходимости откройте «Полный доступ к диску». Выберите %@ или добавьте приложение кнопкой «+».";
+"permission_flow.picker.input_monitoring" = "Включите %@ в разделе «Мониторинг ввода». Если приложения нет в списке, добавьте его кнопкой «+».";
+"permission_flow.picker.screen_recording" = "Включите %@ в верхнем списке для записи экрана. Если приложения там нет, добавьте его верхней кнопкой «+».";
+"permission_flow.picker.copy" = "Скопировать путь";
+"permission_flow.picker.copied" = "Скопировано";
+"permission_flow.picker.failed" = "Ошибка копирования";
+"permission_flow.picker.paste" = "В окне выбора файла нажмите ⇧⌘G и вставьте путь.";

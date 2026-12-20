@@ -5,6 +5,7 @@ import Testing
 @testable import SystemSettingsKit
 #if os(macOS)
 import AppKit
+import SwiftUI
 @testable import PermissionFlowStatusStore
 #endif
 
@@ -221,6 +222,120 @@ func controllerAcceptsOnlyUniqueAppBundles() {
 }
 
 #if os(macOS)
+@Test(arguments: PermissionFlowPane.allCases)
+func pickerInstructionsAreLimitedToAffectedPanesAndVersions(_ pane: PermissionFlowPane) {
+    func guide(_ major: Int, _ minor: Int, _ patch: Int = 0) -> PermissionFlowPane.PickerGuide? {
+        pane.pickerGuide(
+            operatingSystemVersion: .init(majorVersion: major, minorVersion: minor, patchVersion: patch)
+        )
+    }
+
+    #expect(guide(26, 5) == nil)
+    #expect(guide(27, 2, 1) == nil)
+    let affected: [PermissionFlowPane] = [.accessibility, .fullDiskAccess, .inputMonitoring, .screenRecording]
+    let usesPicker = affected.contains(pane)
+    #expect((guide(27, 3) != nil) == usesPicker)
+    #expect((guide(27, 4) != nil) == usesPicker)
+    #expect((guide(28, 0) != nil) == usesPicker)
+    if usesPicker {
+        #expect(pane.supportsFloatingAuthorizationPanel)
+    }
+}
+
+@Test
+func pickerInstructionsIdentifyTheRightControlsAndApp() throws {
+    let version = OperatingSystemVersion(majorVersion: 27, minorVersion: 3, patchVersion: 0)
+    let expected: [PermissionFlowPane: String] = [
+        .accessibility: "Recently Requested",
+        .fullDiskAccess: "Open Full Disk Access",
+        .inputMonitoring: "Input Monitoring",
+        .screenRecording: "upper +"
+    ]
+    for (pane, control) in expected {
+        let guide = try #require(pane.pickerGuide(operatingSystemVersion: version))
+        let instructions = guide.instructions(appName: "Example **测试**", localeIdentifier: "en")
+        #expect(instructions.range(of: control) != nil)
+        let app = try #require(instructions.range(of: "Example **测试**"))
+        #expect(instructions[app].inlinePresentationIntent == .stronglyEmphasized)
+    }
+    let guide = try #require(PermissionFlowPane.fullDiskAccess.pickerGuide(operatingSystemVersion: version))
+    let localized = guide.instructions(appName: "示例", localeIdentifier: "zh-Hans")
+    #expect(localized.range(of: "完全磁盘访问权限") != nil)
+    #expect(localized.range(of: "示例") != nil)
+}
+
+@Test
+@MainActor
+func pickerHeaderKeepsItsHeightWhenSettingsLosesFocus() throws {
+    let version = OperatingSystemVersion(majorVersion: 27, minorVersion: 3, patchVersion: 0)
+    let guide = try #require(PermissionFlowPane.accessibility.pickerGuide(operatingSystemVersion: version))
+    let app = URL(fileURLWithPath: "/Applications/Example.app")
+
+    for (locale, width) in [("fr", 470.0), ("ru", 240.0)] {
+        let controller = PermissionFlowController(
+            configuration: .init(requiredAppURLs: [app], localeIdentifier: locale)
+        )
+        func headerHeight(frontmost: Bool) -> CGFloat {
+            controller.isSettingsFrontmost = frontmost
+            let header = PermissionFlowPanelView(controller: controller)
+                .header(guide: guide)
+                .frame(width: width - 24) // 12 pt of padding on each side
+            return NSHostingView(rootView: header).fittingSize.height
+        }
+
+        let focused = headerHeight(frontmost: true)
+        #expect(focused > 0)
+        let unfocused = headerHeight(frontmost: false)
+        #expect(unfocused == focused, "Header height changed for \(locale) at \(width) pt")
+    }
+}
+
+@Test(.enabled(if: PermissionFlowPane.accessibility.pickerGuide() != nil))
+@MainActor
+func pickerLaunchUsesTheNewLocaleHeightThroughoutTheAnimation() {
+    let app = URL(fileURLWithPath: "/Applications/PermissionFlowExampleTestApplication.app")
+    let controller = PermissionFlowController(
+        configuration: .init(requiredAppURLs: [app], localeIdentifier: "en")
+    )
+    controller.currentPane = .accessibility
+    let panel = FloatingDropPanel(controller: controller)
+    defer { panel.close() }
+
+    // Prepare the flight without showing a window or starting a timer.
+    let anchor = CGPoint(x: 120, y: 400)
+    let settings = CGRect(x: 100, y: 290, width: 700, height: 640)
+    panel.prepareLaunch(from: anchor, to: settings.offsetBy(dx: 0, dy: 80))
+    panel.snap(to: settings)
+    let english = panel.launchFrame(at: 1)
+    controller.setLocaleIdentifier("fr")
+    panel.updateLocaleIdentifier("fr")
+    let halfway = panel.launchFrame(at: 0.5)
+    let destination = panel.launchFrame(at: 1)
+
+    panel.prepareLaunch(from: anchor, to: settings)
+    let french = panel.launchFrame(at: 1)
+    #expect(french.height > english.height)
+    #expect(halfway.size == french.size)
+    #expect(destination == french)
+}
+
+@Test
+@MainActor
+func pickerCopiesThePreferredAppAsAPlainFilePath() throws {
+    let app = URL(fileURLWithPath: "/Applications/Example 测试.app")
+    let controller = PermissionFlowController(configuration: .init(requiredAppURLs: [app]))
+    let pasteboard = NSPasteboard.withUniqueName()
+    defer { pasteboard.releaseGlobally() }
+
+    let preferred = try #require(controller.preferredAppURL)
+    #expect(AppPathCopyView.copyPath(preferred, to: pasteboard))
+    #expect(pasteboard.string(forType: .string) == app.path)
+
+    let remote = try #require(URL(string: "https://example.com/Other.app"))
+    #expect(!AppPathCopyView.copyPath(remote, to: pasteboard))
+    #expect(pasteboard.string(forType: .string) == app.path)
+}
+
 @Test
 @MainActor
 func statusStoreInitPublishesRealStatesWithoutASecondWrite() {

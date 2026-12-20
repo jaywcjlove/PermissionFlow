@@ -13,10 +13,18 @@ public final class PermissionFlowController: ObservableObject {
     private let systemSettingsBundleIdentifier = "com.apple.systempreferences"
 
     /// Apps currently represented in the floating panel.
-    @Published public private(set) var droppedApps: [URL]
+    @Published public private(set) var droppedApps: [URL] {
+        didSet {
+            // A different app name can rewrap the guide or add the copy button.
+            guard oldValue.first != droppedApps.first,
+                  let panel, panel.isVisible, !isAwaitingSettingsWindow,
+                  currentPane?.pickerGuide() != nil, let frame = tracker.currentFrame else { return }
+            panel.snap(to: frame)
+        }
+    }
 
     /// The permission pane currently being guided.
-    @Published public private(set) var currentPane: PermissionFlowPane?
+    @Published public internal(set) var currentPane: PermissionFlowPane?
 
     /// Drives the visibility of the "reopen settings" action.
     @Published var isSettingsFrontmost = false

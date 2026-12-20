@@ -21,3 +21,11 @@
 "permission_flow.button.granted" = "Erlaubt";
 "permission_flow.button.open" = "Öffnen";
 "permission_flow.button.checking" = "Überprüfung...";
+"permission_flow.picker.accessibility" = "Klicke unter „Umgehen von Schutzfunktionen für System und Apps“ auf „+“. Wähle %@ unter „Zuletzt angefordert“ oder über „App auswählen …“.";
+"permission_flow.picker.full_disk_access" = "Öffne bei Bedarf „Festplattenvollzugriff“. Wähle %@ aus oder füge die App mit „+“ hinzu.";
+"permission_flow.picker.input_monitoring" = "Aktiviere %@ unter „Eingabeüberwachung“. Fehlt die App, füge sie mit „+“ hinzu.";
+"permission_flow.picker.screen_recording" = "Aktiviere %@ in der oberen Liste für Bildschirmaufnahmen. Fehlt die App, füge sie mit dem oberen „+“ hinzu.";
+"permission_flow.picker.copy" = "App-Pfad kopieren";
+"permission_flow.picker.copied" = "Kopiert";
+"permission_flow.picker.failed" = "Kopierfehler";
+"permission_flow.picker.paste" = "Drücke im Dateidialog ⇧⌘G und füge den Pfad ein.";

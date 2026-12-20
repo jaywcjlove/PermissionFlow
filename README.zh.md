@@ -145,7 +145,9 @@ package 地址和安装入口与之前保持一致。现在变化的是 product 
 
 ## 支持的权限页面
 
-`PermissionFlow` 覆盖以下权限页。大多数权限使用悬浮框 + 拖拽授权流程；`.camera`、`.microphone`、`.calendars` 与 `.reminders` 使用系统授权弹窗，并只打开系统设置（不显示悬浮拖拽面板）。
+在 **macOS 27.3 及更高版本**中，悬浮面板会引导用户通过系统选择器为 `.accessibility`、`.fullDiskAccess`、`.inputMonitoring` 和 `.screenRecording` 选择 App。如果完全磁盘访问权限的链接只打开了“隐私与安全性”，请手动打开“完全磁盘访问权限”。要在文件选取窗口中定位 App，请点按“拷贝 App 路径”，在选取窗口中按 **⇧⌘G**，然后粘贴路径。
+
+其他权限页的行为保持不变。`.camera`、`.microphone`、`.calendars` 和 `.reminders` 使用系统授权弹窗并打开系统设置，不显示悬浮面板。
 
 - `.accessibility`：打开 `隐私与安全性 > 辅助功能`。✅ **支持状态检测**
 - `.fullDiskAccess`：打开 `隐私与安全性 > 完全磁盘访问权限`。✅ **支持状态检测**
@@ -913,7 +915,7 @@ let title = bundle.localizedString(
 )
 ```
 
-宿主界面要显示辅助功能隐私页名称时，用 `accessibilityNameResource`。它是绑在包资源 bundle 上的 `LocalizedStringResource`，SwiftUI 会自动跟随**主应用语言**。macOS 27 起系统设置将该页标为 **设备控制和数据访问**（Device Control and Data Access）；更早版本仍是 **辅助功能**（Accessibility）。设置 URL 和 `Privacy_Accessibility` 锚点不变。
+宿主界面要显示辅助功能隐私页名称时，用 `accessibilityNameResource`。它是绑在包资源 bundle 上的 `LocalizedStringResource`，SwiftUI 会自动跟随**主应用语言**。此资源在 macOS 27 及更高版本中返回 **设备控制和数据访问**，在更早版本中返回 **辅助功能**。从 macOS 27.3 起，悬浮面板会引导用户前往 **系统与App保护覆盖**。设置 URL 和 `Privacy_Accessibility` 锚点不变。
 
 ```swift
 import PermissionFlow
@@ -1262,10 +1264,10 @@ let configuration = PermissionFlowConfiguration(
 
 1. 宿主应用请求某个权限页
 2. `PermissionFlow` 自动打开对应的 `System Settings` 页面
-3. 如果该权限页支持拖拽式授权，则弹出悬浮辅助窗口
+3. 如果该权限页支持通过 App 列表授权，则弹出悬浮辅助窗口
 4. 悬浮窗口从点击位置动画飞到 `System Settings` 窗口附近
 5. 悬浮窗口持续跟随 `System Settings` 窗口移动（AX 属性在转换前会做 `CFGetTypeID` / `AXValueGetTypeID` 校验；异常类型会跳过当前帧，避免崩溃）
-6. 用户把当前 `.app` 拖入系统授权列表
+6. 根据权限页和 macOS 版本，用户按提示选择 App 或将其拖入授权列表
 
 ## 示例工程
 

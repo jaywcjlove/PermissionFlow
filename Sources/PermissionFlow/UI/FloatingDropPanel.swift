@@ -9,6 +9,7 @@ final class FloatingDropPanel: NSPanel {
     private weak var panelController: PermissionFlowController?
     private let hostingView: NSHostingView<AnyView>
     private let sizingView: NSHostingView<AnyView>
+    private var sizingWidth: CGFloat?
     private let initialPanelWidth: CGFloat = 420
 
     /// System Settings has a leading sidebar. Matching the trailing content
@@ -30,7 +31,7 @@ final class FloatingDropPanel: NSPanel {
     private var launchAnchor = CGPoint.zero
     private var launchFromFrame = NSRect.zero
     private var launchToFrame = NSRect.zero
-    private var isAnimatingLaunch = false
+    private var launchSettingsFrame: CGRect?
     private var localeIdentifier: String?
 
     isolated deinit {
@@ -89,6 +90,13 @@ final class FloatingDropPanel: NSPanel {
         guard self.localeIdentifier != localeIdentifier else { return }
         self.localeIdentifier = localeIdentifier
         rebuildContent()
+        if let launchSettingsFrame, panelController?.currentPane?.pickerGuide() != nil {
+            // The translated guide may wrap differently. Resize both ends of
+            // the flight so the next timer tick keeps the full content height.
+            prepareLaunch(from: launchAnchor, to: launchSettingsFrame)
+            setContentSize(launchToFrame.size)
+            return
+        }
         setContentSize(CGSize(width: frame.width, height: measuredPanelHeight(for: frame.width)))
     }
 
@@ -99,6 +107,7 @@ final class FloatingDropPanel: NSPanel {
         let panelView = Self.makePanelView(controller: panelController, localeIdentifier: localeIdentifier)
         hostingView.rootView = panelView
         sizingView.rootView = panelView
+        sizingWidth = nil
     }
 
     /// The panel intentionally stays non-activating so System Settings remains
@@ -143,7 +152,6 @@ final class FloatingDropPanel: NSPanel {
     /// before this runs, and the window uses that content's measured size.
     func showWaiting(anchoredAt sourceFrameInScreen: CGRect?) {
         stopLaunchAnimation()
-        isAnimatingLaunch = false
         let size = CGSize(width: initialPanelWidth, height: measuredPanelHeight(for: initialPanelWidth))
         let panelFrame: CGRect
         if let sourceFrameInScreen, sourceFrameInScreen.isEmpty == false {
@@ -166,19 +174,14 @@ final class FloatingDropPanel: NSPanel {
     /// hidden panel waits one turn so SwiftUI can commit the drag card.
     func present(from sourceFrameInScreen: CGRect, to settingsFrame: CGRect) {
         stopLaunchAnimation()
-        let destination = targetFrame(for: settingsFrame)
-
         guard sourceFrameInScreen.isEmpty == false else {
-            isAnimatingLaunch = false
-            place(at: destination, alpha: 1)
+            place(at: targetFrame(for: settingsFrame), alpha: 1)
             return
         }
 
         let alreadyVisible = isVisible && alphaValue > 0.01
-        isAnimatingLaunch = true
-        launchAnchor = CGPoint(x: sourceFrameInScreen.midX, y: sourceFrameInScreen.midY)
-        launchToFrame = destination
-        launchFromFrame = launchSourceFrame(size: destination.size, anchor: launchAnchor)
+        let anchor = CGPoint(x: sourceFrameInScreen.midX, y: sourceFrameInScreen.midY)
+        prepareLaunch(from: anchor, to: settingsFrame)
 
         guard alreadyVisible else {
             alphaValue = 0
@@ -193,6 +196,13 @@ final class FloatingDropPanel: NSPanel {
         launchStartTime = CACurrentMediaTime()
         stepLaunchAnimation()
         startLaunchTimer()
+    }
+
+    func prepareLaunch(from anchor: CGPoint, to settingsFrame: CGRect) {
+        launchSettingsFrame = settingsFrame
+        launchAnchor = anchor
+        launchToFrame = targetFrame(for: settingsFrame)
+        launchFromFrame = launchSourceFrame(size: launchToFrame.size, anchor: anchor)
     }
 
     /// Switches the panel into a drag-friendly mode where mouse events pass
@@ -212,9 +222,10 @@ final class FloatingDropPanel: NSPanel {
     /// updated so the motion stays continuous.
     func snap(to settingsFrame: CGRect) {
         let target = targetFrame(for: settingsFrame)
-        if isAnimatingLaunch {
+        if launchSettingsFrame != nil {
             // Tracking updates can arrive during the launch. Updating the final
             // destination preserves the motion instead of abruptly snapping.
+            launchSettingsFrame = settingsFrame
             launchToFrame = target
             return
         }
@@ -356,7 +367,7 @@ final class FloatingDropPanel: NSPanel {
     /// drag card. Tracking updates that arrive during the wait retarget
     /// `launchToFrame`; the visible flight then starts from the latest size.
     private func beginVisibleLaunchAnimation() {
-        guard isAnimatingLaunch, launchTimer == nil, Task.isCancelled == false else { return }
+        guard launchSettingsFrame != nil, launchTimer == nil, Task.isCancelled == false else { return }
         launchRevealTask = nil
         launchFromFrame = launchSourceFrame(size: launchToFrame.size, anchor: launchAnchor)
         place(at: launchFromFrame, alpha: initialAlpha)
@@ -378,6 +389,13 @@ final class FloatingDropPanel: NSPanel {
     /// Measures the SwiftUI content at a specific width so the panel height can
     /// fit its dynamic contents before being positioned or animated.
     private func measuredPanelHeight(for width: CGFloat) -> CGFloat {
+        // fittingSize otherwise reports the ideal, unwrapped text height.
+        // Constrain only the picker guide and reset when returning to a drag card.
+        let guideWidth = panelController?.currentPane?.pickerGuide() == nil ? nil : width
+        if sizingWidth != guideWidth {
+            sizingWidth = guideWidth
+            sizingView.rootView = AnyView(hostingView.rootView.frame(width: guideWidth))
+        }
         sizingView.setFrameSize(NSSize(width: width, height: sizingHeightLimit))
         sizingView.layoutSubtreeIfNeeded()
         return max(minimumPanelHeight, sizingView.fittingSize.height)
@@ -388,7 +406,6 @@ final class FloatingDropPanel: NSPanel {
     private func stepLaunchAnimation() {
         let elapsed = max(0, CACurrentMediaTime() - launchStartTime)
         if elapsed >= animationDuration {
-            isAnimatingLaunch = false
             stopLaunchAnimation()
             alphaValue = 1
             setFrame(launchToFrame, display: true)
@@ -397,11 +414,12 @@ final class FloatingDropPanel: NSPanel {
 
         let progress = springProgress(at: elapsed)
         alphaValue = initialAlpha + ((1 - initialAlpha) * progress)
-        setFrame(curvedFrame(from: launchFromFrame, to: launchToFrame, progress: progress), display: true)
+        setFrame(launchFrame(at: progress), display: true)
     }
 
     /// Stops and clears the timer that drives the launch animation.
     private func stopLaunchAnimation() {
+        launchSettingsFrame = nil
         launchTimer?.invalidate()
         launchTimer = nil
         launchRevealTask?.cancel()
@@ -409,7 +427,6 @@ final class FloatingDropPanel: NSPanel {
     }
 
     override func close() {
-        isAnimatingLaunch = false
         stopLaunchAnimation()
         super.close()
     }
@@ -424,7 +441,9 @@ final class FloatingDropPanel: NSPanel {
 
     /// Interpolates the animated frame along a quadratic Bezier path between
     /// the source and destination rectangles for a softer "fly in" effect.
-    private func curvedFrame(from: CGRect, to: CGRect, progress: CGFloat) -> CGRect {
+    func launchFrame(at progress: CGFloat) -> CGRect {
+        let from = launchFromFrame
+        let to = launchToFrame
         // A quadratic Bezier curve gives the panel a softer "fly to target"
         // motion than a straight linear interpolation.
         let size = CGSize(

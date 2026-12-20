@@ -21,3 +21,11 @@
 "permission_flow.button.granted" = "ممنوح";
 "permission_flow.button.open" = "فتح";
 "permission_flow.button.checking" = "جاري التحقق...";
+"permission_flow.picker.accessibility" = "في قسم تجاوز حماية النظام والتطبيقات، انقر على +. اختر \U2068%@\U2069 من «مطلوبة مؤخرًا» أو انقر على «اختيار تطبيق…».";
+"permission_flow.picker.full_disk_access" = "افتح «الوصول الكامل إلى القرص» عند الحاجة. اختر \U2068%@\U2069 أو انقر على + لإضافته.";
+"permission_flow.picker.input_monitoring" = "فعّل \U2068%@\U2069 في «مراقبة الإدخال». إذا لم يظهر التطبيق في القائمة، فانقر على + لإضافته.";
+"permission_flow.picker.screen_recording" = "فعّل \U2068%@\U2069 في القائمة العلوية لتسجيل الشاشة. إذا لم يظهر التطبيق، فانقر على زر + العلوي لإضافته.";
+"permission_flow.picker.copy" = "نسخ مسار التطبيق";
+"permission_flow.picker.copied" = "تم النسخ";
+"permission_flow.picker.failed" = "تعذّر النسخ";
+"permission_flow.picker.paste" = "في نافذة اختيار الملف، اضغط على \U200E⇧⌘G\U200E وألصق المسار.";

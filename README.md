@@ -146,7 +146,9 @@ Platform support:
 
 ## Supported Permission Panes
 
-`PermissionFlow` covers these privacy panes. Most use the floating drag-and-drop authorization workflow; `.camera`, `.microphone`, `.calendars`, and `.reminders` use the system permission prompt and only open System Settings (no floating drag panel).
+On **macOS 27.3 and later**, the floating panel guides users through the app picker for `.accessibility`, `.fullDiskAccess`, `.inputMonitoring`, and `.screenRecording`. If the Full Disk Access link stops at Privacy & Security, open **Full Disk Access** there. To locate the app in the file chooser, click **Copy App Path**, press **⇧⌘G** in the chooser, and paste the path.
+
+Other panes keep their usual behavior. `.camera`, `.microphone`, `.calendars`, and `.reminders` use the system permission prompt and open System Settings without a panel.
 
 - `.accessibility`: Opens `Privacy & Security > Accessibility`. ✅ **Status Detection Supported**
 - `.fullDiskAccess`: Opens `Privacy & Security > Full Disk Access`. ✅ **Status Detection Supported**
@@ -919,7 +921,7 @@ let title = bundle.localizedString(
 )
 ```
 
-To show the Accessibility privacy page name in host UI, use `accessibilityNameResource`. It is a `LocalizedStringResource` backed by the package bundle, so SwiftUI follows the **host app locale** automatically. On macOS 27 and later System Settings labels this page **Device Control and Data Access**; earlier versions still use **Accessibility**. The settings URL and `Privacy_Accessibility` anchor are unchanged.
+To show the Accessibility privacy page name in host UI, use `accessibilityNameResource`. It is a `LocalizedStringResource` backed by the package bundle, so SwiftUI follows the **host app locale** automatically. The resource returns **Device Control and Data Access** from macOS 27 onward and **Accessibility** on earlier versions. Starting with macOS 27.3, the floating guide uses the System Settings destination **System & App Protection Override**. The settings URL and `Privacy_Accessibility` anchor are unchanged.
 
 ```swift
 import PermissionFlow
@@ -1268,10 +1270,10 @@ let configuration = PermissionFlowConfiguration(
 
 1. Your app requests a permission pane.
 2. `PermissionFlow` opens the matching `System Settings` page.
-3. If that pane supports drag-based authorization, a floating panel appears.
+3. A floating panel appears for panes that support app-list authorization.
 4. The panel animates from the click location to the `System Settings` window.
 5. The panel tracks the `System Settings` window position (AX attributes are type-checked with `CFGetTypeID` / `AXValueGetTypeID` before conversion; unexpected types skip the frame instead of crashing).
-6. The user drags the current `.app` bundle into the permission list.
+6. The user follows the picker instructions or drags the app into the permission list, depending on the pane and macOS version.
 
 ## Example
 
