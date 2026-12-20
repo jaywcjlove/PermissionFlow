@@ -874,7 +874,7 @@ PermissionFlowButton(
 ```swift
 import PermissionFlow
 
-print(PermissionFlow.version) // 3.0.0
+print(PermissionFlow.version) // 3.1.0
 ```
 
 `SystemSettingsKit` 透過 `SystemSettings.version` 暴露同一版本號。
@@ -1003,7 +1003,7 @@ public enum PermissionFlowResources {
 ```swift
 import SystemSettingsKit
 
-print(SystemSettings.version) // 3.0.0
+print(SystemSettings.version) // 3.1.0
 ```
 
 ### `SystemSettings.open`

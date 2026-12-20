@@ -5,7 +5,7 @@ public enum SystemSettings {
     /// Semantic version of the PermissionFlow package.
     ///
     /// Keep this value in sync with the git tag used to publish the package.
-    public static let version = "3.0.0"
+    public static let version = "3.1.0"
 
 #if os(macOS)
     /// Opens a System Settings page from a pane identifier and optional anchor.

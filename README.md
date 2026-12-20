@@ -876,7 +876,7 @@ Runtime package version. This value matches the published git tag:
 ```swift
 import PermissionFlow
 
-print(PermissionFlow.version) // 3.0.0
+print(PermissionFlow.version) // 3.1.0
 ```
 
 `SystemSettingsKit` exposes the same value as `SystemSettings.version`.
@@ -1005,7 +1005,7 @@ Runtime package version for hosts that depend on `SystemSettingsKit` only:
 ```swift
 import SystemSettingsKit
 
-print(SystemSettings.version) // 3.0.0
+print(SystemSettings.version) // 3.1.0
 ```
 
 ### `SystemSettings.open`
