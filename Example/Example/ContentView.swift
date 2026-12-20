@@ -542,7 +542,7 @@ struct ContentView: View {
                 symbolName: "shippingbox",
                 tint: .brown,
                 buttonTitle: "Open App Management",
-                helperText: "Supports drag-and-drop: \(Bundle.main.bundleURL.lastPathComponent)",
+                helperText: "Follow the guide for \(Bundle.main.bundleURL.lastPathComponent)",
                 localeIdentifier: localizationTestLocale
             ) { controller, sourceFrame in
                 controller.authorize(

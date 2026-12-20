@@ -98,6 +98,11 @@ public enum PermissionFlowPane: String, CaseIterable, Codable, Sendable {
         guard (version.majorVersion, version.minorVersion) >= (27, 3) else { return nil }
 
         switch self {
+        case .appManagement:
+            return PickerGuide(
+                key: "permission_flow.picker.app_management",
+                fallback: "Turn on %@ in App Management. If it’s missing, click + to add it."
+            )
         case .accessibility:
             return PickerGuide(
                 key: "permission_flow.picker.accessibility",

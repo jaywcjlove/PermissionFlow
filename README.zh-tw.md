@@ -145,7 +145,7 @@ dependencies: [
 
 ## 支援的權限頁面
 
-在 **macOS 27.3 和後續版本**中，懸浮面板會引導使用者透過系統選擇器為 `.accessibility`、`.fullDiskAccess`、`.inputMonitoring` 和 `.screenRecording` 選取 App。如果完全取用磁碟的連結只打開了「隱私權與安全性」，請手動打開「完全取用磁碟」。若要在檔案選擇視窗中找到 App，請按一下「拷貝 App 路徑」，在選擇視窗中按 **⇧⌘G**，然後貼上路徑。
+在 **macOS 27.3 和後續版本**中，懸浮面板會引導使用者透過系統選擇器為 `.appManagement`、`.accessibility`、`.fullDiskAccess`、`.inputMonitoring` 和 `.screenRecording` 選取 App。如果完全取用磁碟的連結只打開了「隱私權與安全性」，請手動打開「完全取用磁碟」。若要在檔案選擇視窗中找到 App，請按一下「拷貝 App 路徑」，在選擇視窗中按 **⇧⌘G**，然後貼上路徑。
 
 其他權限頁面的行為維持不變。`.camera`、`.microphone`、`.calendars` 和 `.reminders` 使用系統授權彈窗並開啟系統設定，不顯示懸浮面板。
 

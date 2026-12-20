@@ -22,6 +22,7 @@
 "permission_flow.button.granted" = "Granted";
 "permission_flow.button.open" = "Open";
 "permission_flow.button.checking" = "Checking...";
+"permission_flow.picker.app_management" = "Turn on %@ in App Management. If it’s missing, click + to add it.";
 "permission_flow.picker.accessibility" = "Click + in System & App Protection Override. Select %@ under Recently Requested or click Choose App…";
 "permission_flow.picker.full_disk_access" = "Open Full Disk Access if needed. Select %@ or click + to add it.";
 "permission_flow.picker.input_monitoring" = "Turn on %@ in Input Monitoring. If it’s missing, click + to add it.";

@@ -22,6 +22,7 @@
 "permission_flow.button.granted" = "Autorisé";
 "permission_flow.button.open" = "Ouvrir";
 "permission_flow.button.checking" = "Vérification...";
+"permission_flow.picker.app_management" = "Activez %@ dans « Gestion des apps ». Si l’app ne figure pas dans la liste, cliquez sur + pour l’ajouter.";
 "permission_flow.picker.accessibility" = "Dans « Ignorer les protections du système et des apps », cliquez sur +. Sélectionnez %@ sous « Demande récente » ou cliquez sur « Choisir une app… ».";
 "permission_flow.picker.full_disk_access" = "Si nécessaire, ouvrez « Accès complet au disque ». Sélectionnez %@ ou cliquez sur + pour l’ajouter.";
 "permission_flow.picker.input_monitoring" = "Activez %@ dans « Surveillance de l’entrée ». Si l’app ne figure pas dans la liste, cliquez sur + pour l’ajouter.";

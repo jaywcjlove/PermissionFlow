@@ -22,6 +22,7 @@
 "permission_flow.button.granted" = "ممنوح";
 "permission_flow.button.open" = "فتح";
 "permission_flow.button.checking" = "جاري التحقق...";
+"permission_flow.picker.app_management" = "فعّل \U2068%@\U2069 في «إدارة التطبيقات». إذا لم يظهر التطبيق في القائمة، فانقر على + لإضافته.";
 "permission_flow.picker.accessibility" = "في قسم تجاوز حماية النظام والتطبيقات، انقر على +. اختر \U2068%@\U2069 من «مطلوبة مؤخرًا» أو انقر على «اختيار تطبيق…».";
 "permission_flow.picker.full_disk_access" = "افتح «الوصول الكامل إلى القرص» عند الحاجة. اختر \U2068%@\U2069 أو انقر على + لإضافته.";
 "permission_flow.picker.input_monitoring" = "فعّل \U2068%@\U2069 في «مراقبة الإدخال». إذا لم يظهر التطبيق في القائمة، فانقر على + لإضافته.";

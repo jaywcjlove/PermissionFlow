@@ -22,6 +22,7 @@
 "permission_flow.button.granted" = "已授權";
 "permission_flow.button.open" = "開啟";
 "permission_flow.button.checking" = "檢查中...";
+"permission_flow.picker.app_management" = "在「App管理」中開啟 %@ 旁的開關。若列表中沒有此 App，請按一下「+」加入。";
 "permission_flow.picker.accessibility" = "在「覆蓋系統與App防護」中按一下「+」。從「最近要求」選取 %@，或按一下「選擇 App⋯」。";
 "permission_flow.picker.full_disk_access" = "如有需要，請打開「完全取用磁碟」。選取 %@，或按一下「+」加入。";
 "permission_flow.picker.input_monitoring" = "在「輸入監控」中開啟 %@ 旁的開關。若列表中沒有此 App，請按一下「+」加入。";

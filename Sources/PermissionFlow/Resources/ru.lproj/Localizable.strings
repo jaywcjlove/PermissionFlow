@@ -22,6 +22,7 @@
 "permission_flow.button.granted" = "Разрешено";
 "permission_flow.button.open" = "Открыть";
 "permission_flow.button.checking" = "Проверка...";
+"permission_flow.picker.app_management" = "Включите %@ в разделе «Управление приложениями». Если приложения нет в списке, добавьте его кнопкой «+».";
 "permission_flow.picker.accessibility" = "В разделе «Обход защиты системы и приложений» нажмите «+». Выберите %@ в списке «Недавно запрошено» или нажмите «Выбрать приложение…».";
 "permission_flow.picker.full_disk_access" = "При необходимости откройте «Полный доступ к диску». Выберите %@ или добавьте приложение кнопкой «+».";
 "permission_flow.picker.input_monitoring" = "Включите %@ в разделе «Мониторинг ввода». Если приложения нет в списке, добавьте его кнопкой «+».";

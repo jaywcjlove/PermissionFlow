@@ -318,7 +318,7 @@ func pickerInstructionsAreLimitedToAffectedPanesAndVersions(_ pane: PermissionFl
 
     #expect(guide(26, 5) == nil)
     #expect(guide(27, 2, 1) == nil)
-    let affected: [PermissionFlowPane] = [.accessibility, .fullDiskAccess, .inputMonitoring, .screenRecording]
+    let affected: [PermissionFlowPane] = [.appManagement, .accessibility, .fullDiskAccess, .inputMonitoring, .screenRecording]
     let usesPicker = affected.contains(pane)
     #expect((guide(27, 3) != nil) == usesPicker)
     #expect((guide(27, 4) != nil) == usesPicker)
@@ -332,6 +332,7 @@ func pickerInstructionsAreLimitedToAffectedPanesAndVersions(_ pane: PermissionFl
 func pickerInstructionsIdentifyTheRightControlsAndApp() throws {
     let version = OperatingSystemVersion(majorVersion: 27, minorVersion: 3, patchVersion: 0)
     let expected: [PermissionFlowPane: String] = [
+        .appManagement: "App Management",
         .accessibility: "Recently Requested",
         .fullDiskAccess: "Open Full Disk Access",
         .inputMonitoring: "Input Monitoring",
@@ -348,6 +349,10 @@ func pickerInstructionsIdentifyTheRightControlsAndApp() throws {
     let localized = guide.instructions(appName: "示例", localeIdentifier: "zh-Hans")
     #expect(localized.range(of: "完全磁盘访问权限") != nil)
     #expect(localized.range(of: "示例") != nil)
+    let appManagement = try #require(PermissionFlowPane.appManagement.pickerGuide(operatingSystemVersion: version))
+    let localizedAppManagement = appManagement.instructions(appName: "示例", localeIdentifier: "zh-Hans")
+    #expect(localizedAppManagement.range(of: "App管理") != nil)
+    #expect(localizedAppManagement.range(of: "示例") != nil)
 }
 
 @Test
